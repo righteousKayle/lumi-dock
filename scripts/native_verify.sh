@@ -6,7 +6,7 @@ work=$(mktemp -d)
 trap 'if [[ -n ${app:-} ]]; then kill "$app" 2>/dev/null || true; fi
       if [[ -n ${xpid:-} ]]; then kill "$xpid" 2>/dev/null || true; fi
       rm -r -- "$work"' EXIT
-dpkg-deb -x dist/lumidock_0.2.0_amd64.deb "$work/pkg"
+dpkg-deb -x dist/lumi-dock_0.2.0_amd64.deb "$work/pkg"
 export PATH="$work/pkg/opt/lumidock:$PATH" LUMI_HOME="$work/home"
 unset DISPLAY WAYLAND_DISPLAY XAUTHORITY LUMI_HUB LUMI_AGENT LUMI_CA
 python3 - <<'PY'

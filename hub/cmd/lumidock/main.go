@@ -1,4 +1,4 @@
-// LumiDock manages the local recording agent, optional Hub, and system tray.
+// lumi-dock manages the local recording agent, optional Hub, and system tray.
 // The control window is served only on loopback, including when the Hub is shared.
 package main
 
@@ -388,15 +388,15 @@ func main() {
 	go func() { <-ctx.Done(); systray.Quit() }()
 	systray.Run(func() {
 		systray.SetIcon(icon(false))
-		systray.SetTooltip("LumiDock")
+		systray.SetTooltip("lumi-dock")
 		systray.SetOnClick(func(systray.IMenu) { openWindow("/") })
-		show := systray.AddMenuItem("打开 LumiDock", "")
+		show := systray.AddMenuItem("打开 lumi-dock", "")
 		show.Click(func() { openWindow("/") })
 		systray.AddMenuItem("设备与本机权限", "").Click(func() { openWindow("/setup") })
 		end := systray.AddMenuItem("停止本机录制", "")
 		end.Click(stop)
 		systray.AddSeparator()
-		systray.AddMenuItem("退出 LumiDock", "").Click(systray.Quit)
+		systray.AddMenuItem("退出 lumi-dock", "").Click(systray.Quit)
 		go func() {
 			active := false
 			end.Disable()
@@ -406,12 +406,12 @@ func main() {
 					active = !active
 					systray.SetIcon(icon(active))
 					if active {
-						systray.SetTooltip("LumiDock · 正在录制")
-						show.SetTitle("● 正在录制 · 打开 LumiDock")
+						systray.SetTooltip("lumi-dock · 正在录制")
+						show.SetTitle("● 正在录制 · 打开 lumi-dock")
 						end.Enable()
 					} else {
-						systray.SetTooltip("LumiDock")
-						show.SetTitle("打开 LumiDock")
+						systray.SetTooltip("lumi-dock")
+						show.SetTitle("打开 lumi-dock")
 						end.Disable()
 					}
 				}

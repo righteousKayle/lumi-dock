@@ -1,8 +1,12 @@
-# LumiDock
+# lumi-dock
 
-LumiDock 是一个局域网多机录屏工具。用一台电脑控制多台电脑的录制，每台先把原片保存在本机，再将素材传到控制中心统一校验、归档和回放。网页、命令行和 MCP 共用同一个控制中心。
+lumi-dock 是一个局域网多机录屏工具。用一台电脑控制多台电脑的录制，每台先把原片保存在本机，再将素材传到控制中心统一校验、归档和回放。网页、命令行和 MCP 共用同一个控制中心。
 
-**当前版本为 0.2.0 开发版，提供源码和构建脚本。** [双机交互图](docs/lumidock-flow.png)使用演示配对信息和合成视频。
+## 下载 v0.2.0
+
+[Windows x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock-0.2.0-windows-x64.exe) · [Ubuntu x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock_0.2.0_amd64.deb) · [发布说明与校验文件](https://github.com/righteousKayle/lumi-dock/releases/tag/v0.2.0)
+
+当前为未签名开发版。 [双机交互图](docs/lumidock-flow.png)使用演示配对信息和合成视频。
 
 [构建指南](docs/dev-guide.md) · [CLI 与 MCP](docs/cli.md) · [架构设计](docs/architecture.md) · [协议与样例](protocol/README.md) · [安全与隐私](SECURITY.md)
 
@@ -57,4 +61,4 @@ lumi recordings
 
 ## 参与和许可
 
-欢迎按[贡献指南](CONTRIBUTING.md)提交问题和改进。安全问题请[私下报告](SECURITY.md)。LumiDock 自有代码采用 [MIT 许可证](LICENSE)，依赖和外部采集组件见[第三方说明](THIRD_PARTY.md)。
+欢迎按[贡献指南](CONTRIBUTING.md)提交问题和改进。安全问题请[私下报告](SECURITY.md)。lumi-dock 自有代码采用 [MIT 许可证](LICENSE)，依赖和外部采集组件见[第三方说明](THIRD_PARTY.md)。

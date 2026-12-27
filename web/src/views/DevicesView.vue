@@ -145,7 +145,7 @@ async function removeTarget(targetId: string) {
             <div>TLS 指纹：{{ pairingCode.hubFingerprint || '明文 HTTP 模式' }}</div>
           </div>
           <div class="mt-2 rounded-lg bg-slate-950/90 p-2 font-mono text-[11px] text-sky-300 break-all">
-            在另一台电脑打开 LumiDock，选择「加入已有设备组」。选中上面的地址，输入配对码，核对指纹后确认。
+            在另一台电脑打开 lumi-dock，选择「加入已有设备组」。选中上面的地址，输入配对码，核对指纹后确认。
           </div>
         </div>
       </div>

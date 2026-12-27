@@ -4,7 +4,7 @@
 
 ## 1. 第一次连接
 
-两台机器都安装 LumiDock 并打开应用。控制机选择「创建控制中心」，设备名填 `dev`。在「设备」页生成配对码。Windows 选择「加入已有设备组」，设备名填 `windows`，选择控制中心或输入它显示的 HTTPS 地址，输入六位配对码并核对完整指纹。两台机器分别在「本机设置」授权主屏录制。预览可单独选择。配对信息保存在各自电脑，登录自启可选。
+两台机器都安装 lumi-dock 并打开应用。控制机选择「创建控制中心」，设备名填 `dev`。在「设备」页生成配对码。Windows 选择「加入已有设备组」，设备名填 `windows`，选择控制中心或输入它显示的 HTTPS 地址，输入六位配对码并核对完整指纹。两台机器分别在「本机设置」授权主屏录制。预览可单独选择。配对信息保存在各自电脑，登录自启可选。
 
 控制机上新开终端，运行以下命令。Windows 的默认命令路径是 `%LOCALAPPDATA%\Programs\LumiDock\lumi.exe`，Linux 是 `/usr/bin/lumi`，macOS 应用内为 `/Applications/LumiDock.app/Contents/MacOS/lumi`。
 

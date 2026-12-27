@@ -1,7 +1,7 @@
 Unicode true
 RequestExecutionLevel user
-Name "LumiDock"
-OutFile "..\dist\LumiDock-0.2.0-windows-x64.exe"
+Name "lumi-dock"
+OutFile "..\dist\lumi-dock-0.2.0-windows-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\LumiDock"
 SetCompressor zlib
 !include "FileFunc.nsh"
@@ -26,13 +26,13 @@ Section
     Return
   ${EndIf}
   WriteUninstaller "$INSTDIR\Uninstall.exe"
-  WriteRegStr HKCU "${AppKey}" "DisplayName" "LumiDock"
+  WriteRegStr HKCU "${AppKey}" "DisplayName" "lumi-dock"
   WriteRegStr HKCU "${AppKey}" "DisplayVersion" "0.2.0"
   WriteRegStr HKCU "${AppKey}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${AppKey}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\lumi.exe" "" "$INSTDIR\lumi.exe"
-  CreateShortcut "$SMPROGRAMS\LumiDock.lnk" "$INSTDIR\LumiDock.exe"
-  CreateShortcut "$DESKTOP\LumiDock.lnk" "$INSTDIR\LumiDock.exe"
+  CreateShortcut "$SMPROGRAMS\lumi-dock.lnk" "$INSTDIR\LumiDock.exe"
+  CreateShortcut "$DESKTOP\lumi-dock.lnk" "$INSTDIR\LumiDock.exe"
   ExecWait '"$INSTDIR\LumiDock.exe" --register-cli' $0
   SendMessage 0xFFFF 0x001A 0 "STR:Environment" /TIMEOUT=3000
   IfSilent +2
@@ -45,8 +45,8 @@ Section "Uninstall"
   DeleteRegKey HKCU "${AppKey}"
   DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\App Paths\lumi.exe"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "LumiDock"
-  Delete "$DESKTOP\LumiDock.lnk"
-  Delete "$SMPROGRAMS\LumiDock.lnk"
+  Delete "$DESKTOP\lumi-dock.lnk"
+  Delete "$SMPROGRAMS\lumi-dock.lnk"
   Delete "$INSTDIR\lumi-agent.exe"
   Delete "$INSTDIR\lumi-hub.exe"
   Delete "$INSTDIR\lumi.exe"

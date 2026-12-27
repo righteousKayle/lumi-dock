@@ -383,7 +383,7 @@ async function submitMarker(presetLabel?: string) {
     <div v-if="devices.length === 0" class="rounded-2xl border border-dashed border-slate-700 p-10 text-center">
       <div class="text-base font-semibold text-slate-300">尚未连接录制设备</div>
       <p class="mt-1 text-sm text-slate-500">
-        前往「设备与管理」页生成 6 位配对码，并在另一台电脑的 LumiDock 中选择「加入已有设备组」。
+        前往「设备与管理」页生成 6 位配对码，并在另一台电脑的 lumi-dock 中选择「加入已有设备组」。
       </p>
     </div>
 

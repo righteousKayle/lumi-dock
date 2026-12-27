@@ -1,4 +1,4 @@
-// Command lumi controls a running LumiDock Hub or a local recording Agent.
+// Command lumi controls a running lumi-dock Hub or a local recording Agent.
 package main
 
 import (
@@ -122,7 +122,7 @@ func execute(ctx context.Context, args []string, in io.Reader, out, diag io.Writ
 	switch cmd {
 	case "info", "devices", "targets", "sessions", "pair-code", "local-status", "local-stop", "discover":
 	case "login":
-		f.StringVar(&name, "name", "LumiDock CLI", "管理员可见的客户端名称")
+		f.StringVar(&name, "name", "lumi-dock CLI", "管理员可见的客户端名称")
 	case "pair":
 		f.StringVar(&hubURL, "hub", os.Getenv("LUMI_HUB"), "Hub HTTPS 地址")
 		f.StringVar(&code, "code", "", "6 位配对码")

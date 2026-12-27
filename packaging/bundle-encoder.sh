@@ -17,7 +17,7 @@ unzip -p "$file" 'imageio_ffmpeg/binaries/ffmpeg-*' > "$dest/ffmpeg$suffix"
 chmod 755 "$dest/ffmpeg$suffix"
 cp /usr/share/common-licenses/GPL-3 "$dest/COPYING.txt"
 {
-  echo 'LumiDock uses the separate FFmpeg executable (9.0.2, GPL v3 or later).'
+  echo 'lumi-dock uses the separate FFmpeg executable (9.0.2, GPL v3 or later).'
   echo 'FFmpeg project and sources https://ffmpeg.org/download.html'
   echo 'Binary distribution https://pypi.org/project/imageio-ffmpeg/0.8.2/'
   echo "$digest  ${file##*/}"

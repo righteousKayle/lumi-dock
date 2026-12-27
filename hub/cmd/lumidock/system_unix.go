@@ -24,7 +24,7 @@ func autostart(enable bool) error {
 		return err
 	}
 	file := filepath.Join(dir, "autostart", "lumi-dock.desktop")
-	data := "[Desktop Entry]\nType=Application\nName=LumiDock\nExec=" + strconv.Quote(exe) + " --background\n"
+	data := "[Desktop Entry]\nType=Application\nName=lumi-dock\nExec=" + strconv.Quote(exe) + " --background\n"
 	if runtime.GOOS == "darwin" {
 		home, _ := os.UserHomeDir()
 		file = filepath.Join(home, "Library", "LaunchAgents", "app.lumidock.plist")

@@ -21,7 +21,7 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>app.lumidock.desktop</string>
-<key>CFBundleName</key><string>LumiDock</string>
+<key>CFBundleName</key><string>lumi-dock</string>
 <key>CFBundleExecutable</key><string>LumiDock</string>
 <key>CFBundleVersion</key><string>2</string>
 <key>CFBundleShortVersionString</key><string>0.2.0</string>
@@ -35,4 +35,4 @@ for exe in "$bin"/*; do codesign --force -s "${SIGN_IDENTITY:--}" "$exe"; done
 codesign --force -s "${SIGN_IDENTITY:--}" "$app"
 codesign --verify --deep --strict "$app"
 ln -s /Applications "$root/Applications"
-hdiutil create -ov -format UDZO -volname LumiDock -srcfolder "$root" "dist/LumiDock-0.2.0-mac-$(uname -m).dmg"
+hdiutil create -ov -format UDZO -volname lumi-dock -srcfolder "$root" "dist/lumi-dock-0.2.0-mac-$(uname -m).dmg"

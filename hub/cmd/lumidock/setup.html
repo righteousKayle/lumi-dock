@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LumiDock · 本机设置</title>
+<title>lumi-dock · 本机设置</title>
 <style>
 *{box-sizing:border-box}body{color-scheme:dark;margin:0;background:#070e1b;color:#eff5ff;font:15px/1.6 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:36px 24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #243245;margin-bottom:38px}header strong{font-size:20px;letter-spacing:-.6px}i{display:inline-grid;place-items:center;background:#35c6fa;color:#061327;width:30px;height:30px;border-radius:50%;margin-right:8px;font-style:normal}small,p{color:#a8b9d2}h1{font-size:30px;margin:0 0 4px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 12px}p{margin:0 0 20px}article{padding:20px;border:1px solid #243245;background:#101b2b;border-radius:15px;margin-top:14px}button,input,a{font:inherit;color:inherit;border:1px solid #304158;border-radius:10px;background:#0b1629;padding:10px 14px;max-width:100%;text-decoration:none}a,button{cursor:pointer;font-weight:600}input[type=checkbox]{accent-color:#30c0fc;width:17px;height:17px;vertical-align:middle}a,button.primary{background:#47cbff;color:#001827;border:0}button:hover,a:hover{border-color:#47cbff;filter:brightness(1.17)}button:disabled{opacity:.55;cursor:wait}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.modes button{text-align:left;padding:18px;background:#101e32}.modes span{display:block;color:#5bd9fa;font-size:24px;margin-bottom:16px}.modes small{display:block;font-weight:400;margin-top:8px}#err{color:#ff969d;white-space:pre-wrap;overflow-wrap:anywhere}#fp{display:block;color:#69e1ba;overflow-wrap:anywhere;margin:12px 0}#rec{background:#611729;border-color:#bb3654}#rec button{background:#e43755;border:0}.muted{color:#a4b4c9}#choices button{display:block;margin:7px 0}#sources>div{padding:13px 0;border-top:1px solid #243245}#sources strong{margin-right:auto}.bottom{margin-top:26px}[hidden]{display:none!important}@media(max-width:660px){.modes{grid-template-columns:1fr}.modes span{display:inline;margin-right:10px}header{margin-bottom:20px}main{padding:18px}}
 </style>
 <main>
-<header><strong><i>L</i>LumiDock</strong><small id="badge">本机设置</small></header>
+<header><strong><i>L</i>lumi-dock</strong><small id="badge">本机设置</small></header>
 <div id="err" role="alert"></div>
 <section id="first" hidden>
 <h1>这台电脑用来做什么？</h1><p>一台电脑负责控制和收片。其他电脑加入后，各自在本地保存原片。</p>
@@ -16,7 +16,7 @@
 <button data-mode="join"><span>02</span>加入已有设备组<small>连接局域网内的控制中心，在本机选择允许录制的屏幕。</small></button>
 <button data-mode="local"><span>03</span>仅本机录制<small>独立录制并保存在这台电脑上，不开放局域网入口。</small></button>
 </div>
-<label><input id="auto" type="checkbox"> 登录系统时自动启动 LumiDock</label>
+<label><input id="auto" type="checkbox"> 登录系统时自动启动 lumi-dock</label>
 </section>
 <section id="settings" hidden>
 <h1 id="headline"></h1><p id="desc"></p>
@@ -106,7 +106,7 @@ action($('pair'),async()=>{
 })
 action($('stop'),async()=>{await api('/local/stop',{});await refresh()})
 action($('quit'),async()=>{
- if(confirm('退出 LumiDock 将停止本机录制并断开连接。确认退出？')){
+ if(confirm('退出 lumi-dock 将停止本机录制并断开连接。确认退出？')){
   await api('/desktop/quit',{});cfg={};$('settings').hidden=true;$('badge').textContent='已退出，可以关闭此窗口'
  }
 })
