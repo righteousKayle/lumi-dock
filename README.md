@@ -4,7 +4,7 @@ lumi-dock 是一个局域网多机录屏工具。用一台电脑控制多台电�
 
 ## 下载 v0.2.0
 
-[Windows x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock-0.2.0-windows-x64.exe) · [Ubuntu x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock_0.2.0_amd64.deb) · [发布说明与校验文件](https://github.com/righteousKayle/lumi-dock/releases/tag/v0.2.0)
+[Windows x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock-0.2.0-windows-x64.exe) · [Ubuntu x64 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock_0.2.0_amd64.deb) · [macOS Apple Silicon 安装包](https://github.com/righteousKayle/lumi-dock/releases/download/v0.2.0/lumi-dock-0.2.0-mac-arm64.dmg) · [发布说明与校验文件](https://github.com/righteousKayle/lumi-dock/releases/tag/v0.2.0)
 
 当前为未签名开发版。 [双机交互图](docs/lumidock-flow.png)使用演示配对信息和合成视频。
 
