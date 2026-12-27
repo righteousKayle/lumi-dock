@@ -1,10 +1,10 @@
 # LumiDock 桌面端构建与开发
 
-常规安装和配对见 [README](../README.md)。以下工具只供开发和打包使用。
+安装和配对见 [README](../README.md)。本地开发无需真实设备、个人账号或预先配置的令牌。可选环境变量见 [样例](../.env.example)，程序不会自动加载该文件。
 
 ## 构建桌面安装包
 
-在 Linux x86-64 上先安装下方通用工具链，以及 Python 3、pip、unzip、common-licenses 所在的 base-files。编码器来自锁定 SHA-256 的 imageio-ffmpeg 0.8.2 归档，仅提取独立的 FFmpeg 和许可文本。构建输出在 `dist/`。
+在 Ubuntu x86-64 上先安装下方通用工具链，以及 Python 3、pip、unzip 和提供 `/usr/share/common-licenses/GPL-3` 的 base-files。编码器来自锁定 SHA-256 的 imageio-ffmpeg 0.8.2 归档，仅提取独立的 FFmpeg 和许可文本。构建输出在 `dist/`。
 
 - `make package-linux` 使用 gcc、dpkg-deb、pkg-config、libglib2.0-dev、libgstreamer1.0-dev。在 Ubuntu 22.04 上构建可保持 glibc 2.35 兼容。Wayland 的系统组件由 apt 解析。
 - `make package-windows` 使用 NSIS、MinGW-w64 和 `rustup target add x86_64-pc-windows-gnu`。运行安装包时用当前用户注册开始菜单、桌面快捷方式和 CLI，卸载保留用户数据。参数 `/S /EXTRACT /D=C:\临时目录` 仅解包。
@@ -18,12 +18,14 @@
 
 - `protocol/v1/`：控制协议、预览帧、分块上传与清单的 JSON Schema 与 Go/Rust 双向样例。
 - `hub/`：Go 协调端（纯 Go SQLite、内置本地 Root CA + HTTPS/WSS + HTTP 证书引导页 + `--insecure-http` 模式、mDNS 广播、预览中继、分块续传校验、原子清单生成、`go:embed` 嵌入前端）。
-- `agent/`：Rust 录制端工作区（`agent-core` 无 Tauri 依赖 + `lumi-agent` 独立守护进程，内嵌 SQLite、原生采集、Mock 多轨/故障引擎、OBS WebSocket 5.x 适配器、源漂移检测、分块续传队列、`127.0.0.1` 本机授权与急停页）。
+- `agent/`：Rust 录制端工作区（`agent-core` 库与 `lumi-agent` 独立进程，内嵌 SQLite、原生采集、Mock 多轨/故障引擎、OBS WebSocket 5.x 适配器、源漂移检测、分块续传队列、`127.0.0.1` 本机授权与急停页）。
 - `web/`：Vue 3 + TypeScript + Vite + Tailwind CSS 移动端优先暗色控制台。
 - `scripts/e2e_verify.sh`：真实多进程（1 Hub + 2 Agent）端到端与故障恢复自动演练。
 - `hub/cmd/lumi/`：独立控制工具，支持配对、预览、批量启停、打点和归档查询。详见 [CLI 与 AI Agent 操作说明](cli.md)。
 
 ## 环境要求
+
+构建命令使用 Make 和 Bash。端到端测试另需 Python 3，所有编译器及包管理器需在 PATH 中。
 
 - Go 1.26+（构建会自动拉取所需工具链与纯 Go 依赖，无需 CGO）
 - Rust stable（`cargo` / `rustc`）与 C 编译器（仅用于内嵌编译 `libsqlite3-sys`）
@@ -36,53 +38,61 @@
 make build
 ```
 
-## 本地启动（Mock 引擎快速体验）
+## 本地启动
 
-### 1. 启动 Hub（默认启用内置本地 CA 的 HTTPS/WSS）
+先运行 `make build`。以下示例在同一台机器上使用三个终端，均从仓库根目录执行。
+
+### 1. 启动仅本机可访问的 Hub
 
 ```bash
 ./bin/lumi-hub \
-  --addr 0.0.0.0:8443 \
-  --http-onboarding-addr 0.0.0.0:8080 \
+  --addr 127.0.0.1:8443 \
+  --public-host 127.0.0.1 --no-mdns --http-onboarding-addr= \
   --data-dir ./data/hub \
   --default-target-dir ./recordings
 ```
 
-- Hub 本机管理台：`https://127.0.0.1:8443`（本机回环自动具备管理员权限，可生成配对码、审批手机浏览器、管理归档目录）
-- 手机离线安装 CA 引导页：`http://<Hub局域网IP>:8080`
-- 如需免装证书快速在局域网试跑，可追加 `--insecure-http`（明文 HTTP/WS，认证与授权边界不变）。
+本机管理台位于 `https://127.0.0.1:8443`。示例关闭局域网发现和 HTTP 引导页，使用本次运行生成的 CA。CLI 通过 `--ca` 指定公开证书。控制中心本机回环请求具有管理权限，切勿对外转发。
 
 ### 2. 启动录制端 Agent（Mock 引擎）
 
 ```bash
 ./bin/lumi-agent run \
   --engine mock \
-  --name "办公机-Linux" \
+  --name demo \
   --local-addr 127.0.0.1:17443 \
   --data-dir ./data/agent-1 \
   --recordings-dir ./data/agent-1/recordings
 ```
 
-打开本机浏览器访问 `http://127.0.0.1:17443`：
-1. 在 Hub 本机控制台「设备与管理」页点击**生成配对码**。
-2. 在 Agent 本机管理页扫描 mDNS 或输入 Hub 地址与 6 位配对码，先点**获取指纹核对码**核对一致后点击**确认配对**。
-3. 随时可在此页面单独开关每个采集源的「预览 / 录制」授权、配置允许上传的 `targetId` 白名单，或点击**立即本机停止录制**（即使 Hub 离线也有效）。
+### 3. 本机配对与定时演练
 
-### 3. 可选接入 OBS Studio（OBS WebSocket 5.x）
+```sh
+export LUMI_HUB=https://127.0.0.1:8443
+export LUMI_CA="$PWD/data/hub/certs/ca.crt"
+./bin/lumi pair-code | ./bin/lumi pair --invite-stdin
+./bin/lumi devices
+./bin/lumi record --devices demo --duration 4s
+./bin/lumi recordings
+```
 
-在 OBS Studio 中启用「工具 → WebSocket 服务器设置」（默认 `ws://127.0.0.1:4455`），然后启动 Agent：
+初次连接后，等 `devices` 显示设备在线再录制。已配对的设备重启后跳过配对命令。可在 `http://127.0.0.1:17443` 查看本机权限与状态。模拟源允许预览和录制，输出为测试数据。真实屏幕需单独授权。测试结束后分别在两个服务终端按 Ctrl+C 停止进程。
+
+## 可选接入 OBS Studio（OBS WebSocket 5.x）
+
+先停止模拟 Agent，避免占用同一端口。在 OBS Studio 中启用「工具 → WebSocket 服务器设置」（默认 `ws://127.0.0.1:4455`），然后启动 Agent：
 
 ```bash
 ./bin/lumi-agent run \
   --engine obs \
   --obs-url ws://127.0.0.1:4455 \
-  --obs-password "你的本机OBS密码" \
+  --obs-password "$OBS_PASSWORD" \
   --name "录制机-OBS" \
   --local-addr 127.0.0.1:17443 \
   --data-dir ./data/agent-obs
 ```
 
-OBS 凭据仅保留在录制机本机，不上传到 Hub。若录制前或录制中在 OBS 切换了场景或增删了场景项：
+请从本机临时设置 `OBS_PASSWORD`。命令行参数可能对本机其他进程可见，切勿将密码写进脚本或日志。若录制前或录制中在 OBS 切换了场景或增删了场景项：
 - **开录前**：Agent 拦截启动并返回 `source_drift`。
 - **录制中**：Agent 立即阻断远程预览、推送 `source_drift` 告警并在 `session.json` 记录异常区间，同时保留本机原片录制交由用户决定是否停止或撤权。
 
@@ -91,7 +101,8 @@ OBS 凭据仅保留在录制机本机，不上传到 Hub。若录制前或录制
 `POST /api/v1/sessions/{sessionId}/markers` 已预留 `external` 来源给脚本或 AI Agent 使用：
 
 ```bash
-curl -k -X POST https://127.0.0.1:8443/api/v1/sessions/<sessionId>/markers \
+SID=sess_替换为实际ID
+curl --cacert "$LUMI_CA" -X POST "$LUMI_HUB/api/v1/sessions/$SID/markers" \
   -H 'Content-Type: application/json' \
   -d '{
     "source": "external",

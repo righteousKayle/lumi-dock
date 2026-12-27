@@ -10,6 +10,9 @@ case "$os" in
 esac
 make build-web
 bash packaging/bundle-encoder.sh "$os"
+# Keep personal checkout and Cargo registry paths out of public builds.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/build"
+export CARGO_PROFILE_RELEASE_STRIP=symbols
 (cd agent && cargo build --release --locked ${target:+--target="$target"} --bin lumi-agent)
 cp "agent/target/${target:+$target/}release/lumi-agent$ext" "dist/$os/"
 (

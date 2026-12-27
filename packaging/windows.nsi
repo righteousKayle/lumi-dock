@@ -12,8 +12,13 @@ UninstPage uninstConfirm
 UninstPage instfiles
 Section
   SetOutPath "$INSTDIR"
-  File "..\dist\windows\*.exe"
-  File "..\dist\windows\*.txt"
+  File "..\dist\windows\LumiDock.exe"
+  File "..\dist\windows\lumi.exe"
+  File "..\dist\windows\lumi-hub.exe"
+  File "..\dist\windows\lumi-agent.exe"
+  File "..\dist\windows\ffmpeg.exe"
+  File "..\dist\windows\COPYING.txt"
+  File "..\dist\windows\NOTICE.txt"
   ${GetParameters} $0
   ClearErrors
   ${GetOptions} $0 "/EXTRACT" $1

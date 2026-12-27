@@ -8,6 +8,9 @@ root=$(mktemp -d dist/build/mac.XXXXXX)
 app="$root/LumiDock.app"
 bin="$app/Contents/MacOS"
 mkdir -p "$bin"
+# Keep personal checkout and Cargo registry paths out of public builds.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=/build"
+export CARGO_PROFILE_RELEASE_STRIP=symbols
 (cd agent && cargo build --release --locked --bin lumi-agent)
 cp agent/target/release/lumi-agent "$bin/"
 (cd hub && go build -trimpath -o "../$bin/LumiDock" ./cmd/lumidock &&

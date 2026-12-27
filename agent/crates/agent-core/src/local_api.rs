@@ -254,7 +254,7 @@ const LOCAL_ADMIN_HTML: &str = r#"<!doctype html>
     <div id="hubStatus" style="margin-bottom:10px;font-size:14px"></div>
     <div id="discoveredList" style="margin-bottom:10px"></div>
     <div class="row">
-      <input id="hubUrl" placeholder="Hub 地址，如 https://192.168.1.10:8443" style="flex:1;min-width:240px" />
+      <input id="hubUrl" placeholder="Hub 地址，如 https://192.0.2.10:8443" style="flex:1;min-width:240px" />
       <input id="pairCode" placeholder="6 位配对码" style="width:120px" />
       <input id="devName" placeholder="设备显示名（可选）" style="width:160px" />
       <button class="secondary" onclick="previewPair()">1. 获取指纹核对码</button>

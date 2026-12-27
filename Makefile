@@ -1,8 +1,8 @@
 .PHONY: all build build-web build-cli build-hub build-agent test test-hub test-agent test-web e2e e2e-cli clean
 
-CARGO := $(HOME)/.cargo/bin/cargo
+CARGO ?= cargo
 GO ?= go
-PNPM := pnpm
+PNPM ?= pnpm
 
 all: build
 
@@ -15,15 +15,15 @@ build-web:
 
 build-cli:
 	mkdir -p bin
-	cd hub && $(GO) build -o ../bin/lumi ./cmd/lumi
+	cd hub && $(GO) build -trimpath -o ../bin/lumi ./cmd/lumi
 
 build-hub:
 	mkdir -p bin
-	cd hub && $(GO) build -o ../bin/lumi-hub ./cmd/lumi-hub
+	cd hub && $(GO) build -trimpath -o ../bin/lumi-hub ./cmd/lumi-hub
 
 build-agent:
 	mkdir -p bin
-	cd agent && PATH="$(HOME)/.cargo/bin:$$PATH" $(CARGO) build --release --bin lumi-agent
+	cd agent && $(CARGO) build --locked --release --bin lumi-agent
 	cp agent/target/release/lumi-agent bin/lumi-agent
 
 build: build-web build-hub build-agent build-cli
@@ -32,7 +32,7 @@ test-hub:
 	cd hub && $(GO) test -race -v ./...
 
 test-agent:
-	cd agent && PATH="$(HOME)/.cargo/bin:$$PATH" $(CARGO) test --workspace
+	cd agent && $(CARGO) test --locked --workspace
 
 test-web:
 	cd web && $(PNPM) run typecheck && $(PNPM) run build

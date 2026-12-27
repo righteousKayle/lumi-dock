@@ -37,7 +37,7 @@ lumi wait --session <返回的sessionId> --timeout 1m
 
 > 在控制机使用 `lumi`，先读 `--help` 和本节。运行 `info`、`devices`、`targets`、`sessions`，确认用户指定的电脑和画面在线、获得授权、引擎类型正确，检查是否已有录制。只操作用户指定的画面和会话。有多个同名候选时列出候选供用户选择。仅在用户要求录制时执行 `record` 或 `start`。保存返回的 `sessionId` 和各路 `trackId`，逐路核对 `recordingStatus`。如果超时或部分失败，先查现有会话，不要直接重试开录。用户要求停录时，按保存的 ID 执行 `stop`，整场结束后用 `wait` 核对归档，报告成功路数、异常和相对路径。
 
-**示例**　把以下 `dev_a` 和 `dev_b` 换成 `devices` 返回的 `deviceId`，画面 ID 来自各设备下的 `sources[].sourceId`。命令参数放在子命令后。仅在需要查看画面时执行 `preview`，它会在控制机创建一张 JPEG，不覆盖已有文件。
+**示例**　以下示例使用模拟源。原生主屏的画面 ID 是 `display_primary`。把以下 `dev_a` 和 `dev_b` 换成 `devices` 返回的 `deviceId`，画面 ID 来自各设备下的 `sources[].sourceId`。命令参数放在子命令后。仅在需要查看画面时执行 `preview`，它会在控制机创建一张 JPEG，不覆盖已有文件。
 
 ```sh
 lumi devices
@@ -45,7 +45,8 @@ lumi targets
 lumi sessions
 A=dev_a:src_mock_display_1
 B=dev_b:src_mock_display_1
-lumi preview --track "$A" --out preview-a.jpg
+mkdir -p ./previews
+lumi preview --track "$A" --out ./previews/preview-a.jpg
 lumi preflight --track "$A" --track "$B"
 lumi start --name "双机演示" --track "$A" --track "$B" --target tgt_local_default
 ```
@@ -57,7 +58,7 @@ lumi start --name "双机演示" --track "$A" --track "$B" --target tgt_local_de
 ```sh
 SID=sess_替换为实际ID
 lumi status --session "$SID"
-lumi mark --session "$SID" --label "第 87 回合" --note "开战"
+lumi mark --session "$SID" --label "第二章" --note "开始演示"
 lumi stop --session "$SID"
 lumi wait --session "$SID" --timeout 10m
 ```
@@ -66,16 +67,16 @@ lumi wait --session "$SID" --timeout 10m
 
 ## 3. 从另一台电脑控制
 
-在 Hub 本机运行 CLI 无需登录。若 AI Agent 位于第三台电脑，只需 CLI 和从 A 可信复制的公开证书（应用配置目录中的 `hub/certs/ca.crt`，独立开发模式为 `data/hub/certs/ca.crt`），不要复制私钥。用实际主机地址与证书位置替换示例。
+在 Hub 本机运行 CLI 无需登录。若 AI Agent 位于第三台电脑，只需 CLI 和从控制机可信复制的公开证书（应用配置目录中的 `hub/certs/ca.crt`，独立开发模式为 `data/hub/certs/ca.crt`），不要复制私钥。用实际主机地址与证书位置替换示例。
 
 ```sh
-export LUMI_HUB=https://192.168.1.10:8443
+export LUMI_HUB=https://192.0.2.10:8443
 export LUMI_CA="$HOME/lumi-hub-ca.crt"
 lumi login --name "我的控制端"
 lumi devices
 ```
 
-`login` 在标准错误输出确认码并等待批准。在 A 本机打开「设备」，核对确认码后点「批准接入」。凭据保存在当前用户系统配置目录的 `lumi-dock` 子目录，按 Hub 地址隔离。后续终端保持相同的环境变量，或逐条传入 `--hub` 和 `--ca`。撤销授权请在 A 的「设备」页操作。远程浏览器控制权和录制设备配对是两项独立授权。
+`login` 在标准错误输出确认码并等待批准。在控制机本机打开「设备」，核对确认码后点「批准接入」。凭据保存在当前用户系统配置目录的 `lumi-dock` 子目录，按 Hub 地址隔离。后续终端保持相同的环境变量，或逐条传入 `--hub` 和 `--ca`。撤销授权请在控制机的「设备」页操作。远程浏览器控制权和录制设备配对是两项独立授权。
 
 ## 4. 自动化约定
 
