@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/agent-core",
+    "crates/lumi-agent",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"

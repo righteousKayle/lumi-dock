@@ -1,0 +1,53 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 2,
+  "type": "agent.hello",
+  "messageId": "msg_hello_extra_001",
+  "sentAtUtc": "2026-12-23T00:30:00.000Z",
+  "futureEnvelopeField": "ignored-safely",
+  "payload": {
+    "deviceId": "dev_future_01",
+    "displayName": "Future Agent",
+    "os": "macos",
+    "agentVersion": "0.2.0",
+    "supportedMajorVersions": [1, 2],
+    "capabilities": ["control.v1", "preview.webp.v2"],
+    "engineKind": "obs_ws5",
+    "engineConcurrencyLimit": 1,
+    "futurePayloadFlag": true,
+    "sources": [
+      {
+        "sourceId": "src_obs_main",
+        "name": "主场景",
+        "kind": "scene",
+        "allowPreview": true,
+        "allowRecord": true,
+        "independentStop": false,
+        "conflictGroup": "obs_global",
+        "capabilities": ["record", "preview"],
+        "snapshotHash": "obs_hash_01",
+        "futureSourceMetric": 120
+      }
+    ],
+    "allowUpload": true,
+    "allowedTargetIds": ["*"],
+    "activeRecording": {
+      "ownership": "external_unknown",
+      "sessionId": null,
+      "targetId": null,
+      "tracks": [
+        {
+          "trackId": "external_unknown",
+          "sourceId": "src_obs_main",
+          "status": "unknown",
+          "startedAtUtc": null,
+          "monotonicElapsedMs": 45000,
+          "bytesWritten": 0,
+          "currentSegmentSeq": 1
+        }
+      ]
+    },
+    "pendingUploads": [],
+    "unconfirmedEvents": []
+  }
+}

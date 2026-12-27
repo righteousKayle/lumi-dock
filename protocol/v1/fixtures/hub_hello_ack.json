@@ -1,0 +1,32 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "hub.hello_ack",
+  "messageId": "msg_ack_001",
+  "sentAtUtc": "2026-12-23T00:30:00.050Z",
+  "payload": {
+    "accepted": true,
+    "negotiatedMajor": 1,
+    "negotiatedCapabilities": ["control.v1", "preview.jpeg.v1", "upload.chunked.v1", "clock.ntp4.v1"],
+    "hubVersion": "0.1.0",
+    "hubId": "hub_main_01",
+    "upgradeHint": null,
+    "targets": [
+      {
+        "targetId": "tgt_local_default",
+        "name": "本机默认目录",
+        "kind": "local",
+        "available": true,
+        "unavailableReason": null
+      },
+      {
+        "targetId": "tgt_nas_studio",
+        "name": "工作室 NAS",
+        "kind": "nas",
+        "available": false,
+        "unavailableReason": "sentinel_missing"
+      }
+    ],
+    "reconcileActions": []
+  }
+}

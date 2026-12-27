@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi-dock.local/protocol/v1/preview-frame.schema.json",
+  "title": "LumiDock Preview Frame Header v1",
+  "description": "Binary WebSocket frame layout on /ws/agent/preview: [4-byte big-endian uint32 headerLen][UTF-8 JSON header matching this schema][raw image bytes]",
+  "type": "object",
+  "required": ["sourceId", "capturedAtUtc", "monotonicMs", "width", "height", "seq", "mimeType"],
+  "properties": {
+    "sourceId": { "type": "string", "minLength": 1 },
+    "capturedAtUtc": { "type": "string", "format": "date-time" },
+    "monotonicMs": { "type": "integer", "minimum": 0 },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "seq": { "type": "integer", "minimum": 1 },
+    "mimeType": { "type": "string", "enum": ["image/jpeg"] }
+  }
+}

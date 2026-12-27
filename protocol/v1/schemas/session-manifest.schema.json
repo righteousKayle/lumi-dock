@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi-dock.local/protocol/v1/session-manifest.schema.json",
+  "title": "LumiDock Session Manifest (session.json) v1",
+  "type": "object",
+  "required": ["schemaVersion", "sessionId", "name", "createdAtUtc", "status", "archiveTarget", "summary", "clockSync", "tracks", "anomalies"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "sessionId": { "type": "string" },
+    "name": { "type": "string" },
+    "createdAtUtc": { "type": "string", "format": "date-time" },
+    "startedAtUtc": { "type": ["string", "null"] },
+    "endedAtUtc": { "type": ["string", "null"] },
+    "status": { "type": "string", "enum": ["preparing", "recording", "stopping", "archiving", "completed", "completed_with_issues", "failed"] },
+    "archiveTarget": {
+      "type": "object",
+      "required": ["targetId", "name", "kind"],
+      "properties": {
+        "targetId": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["totalTracks", "finishedTracks", "failedTracks", "archivedTracks", "missingSegmentTracks", "noMediaTracks"],
+      "properties": {
+        "totalTracks": { "type": "integer", "minimum": 0 },
+        "finishedTracks": { "type": "integer", "minimum": 0 },
+        "failedTracks": { "type": "integer", "minimum": 0 },
+        "archivedTracks": { "type": "integer", "minimum": 0 },
+        "missingSegmentTracks": { "type": "integer", "minimum": 0 },
+        "noMediaTracks": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "clockSync": { "type": "array", "items": { "type": "object" } },
+    "tracks": { "type": "array", "items": { "type": "object" } },
+    "anomalies": { "type": "array", "items": { "type": "object" } }
+  }
+}

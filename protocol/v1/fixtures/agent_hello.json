@@ -1,0 +1,58 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "agent.hello",
+  "messageId": "msg_hello_001",
+  "sentAtUtc": "2026-12-23T00:30:00.000Z",
+  "payload": {
+    "deviceId": "dev_win_game_01",
+    "displayName": "Windows 游戏机",
+    "os": "windows",
+    "agentVersion": "0.1.0",
+    "supportedMajorVersions": [1],
+    "capabilities": [
+      "control.v1",
+      "preview.jpeg.v1",
+      "upload.chunked.v1",
+      "clock.ntp4.v1",
+      "engine.multi_track",
+      "drift.detect.v1"
+    ],
+    "engineKind": "mock",
+    "engineConcurrencyLimit": 2,
+    "sources": [
+      {
+        "sourceId": "src_display_1",
+        "name": "主屏幕 1",
+        "kind": "display",
+        "allowPreview": true,
+        "allowRecord": true,
+        "independentStop": true,
+        "conflictGroup": null,
+        "capabilities": ["record", "preview", "independent_stop"],
+        "snapshotHash": "snap_abc123"
+      },
+      {
+        "sourceId": "src_window_ide",
+        "name": "编辑器窗口",
+        "kind": "window",
+        "allowPreview": true,
+        "allowRecord": false,
+        "independentStop": true,
+        "conflictGroup": "gpu_enc_0",
+        "capabilities": ["record", "preview", "independent_stop"],
+        "snapshotHash": null
+      }
+    ],
+    "allowUpload": true,
+    "allowedTargetIds": ["tgt_local_default", "tgt_nas_studio"],
+    "activeRecording": {
+      "ownership": "none",
+      "sessionId": null,
+      "targetId": null,
+      "tracks": []
+    },
+    "pendingUploads": [],
+    "unconfirmedEvents": []
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0",
+  "sessionId": "sess_20261223_001",
+  "name": "录制-001",
+  "createdAtUtc": "2026-12-23T00:30:55.000Z",
+  "startedAtUtc": "2026-12-23T00:31:00.000Z",
+  "endedAtUtc": "2026-12-23T01:01:00.500Z",
+  "status": "completed_with_issues",
+  "archiveTarget": {
+    "targetId": "tgt_local_default",
+    "name": "本机默认目录",
+    "kind": "local"
+  },
+  "summary": {
+    "totalTracks": 3,
+    "finishedTracks": 2,
+    "failedTracks": 1,
+    "archivedTracks": 1,
+    "missingSegmentTracks": 1,
+    "noMediaTracks": 1
+  },
+  "clockSync": [
+    {
+      "deviceId": "dev_a",
+      "deviceName": "Device A",
+      "initialOffsetMs": 3.5,
+      "finalOffsetMs": 4.2,
+      "meanRttMs": 2.4,
+      "estimatedDriftMsPerHour": 1.4,
+      "samples": [
+        {
+          "pingId": "clk_001",
+          "phase": "pre",
+          "hubSendUtc": "2026-12-23T00:31:00.000Z",
+          "agentRecvUtc": "2026-12-23T00:31:00.004Z",
+          "agentSendUtc": "2026-12-23T00:31:00.005Z",
+          "hubRecvUtc": "2026-12-23T00:31:00.002Z",
+          "agentRecvMonoMs": 10000,
+          "rttMs": 1.0,
+          "offsetMs": 3.5
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "trackId": "trk_01",
+      "dirName": "track-01",
+      "deviceId": "dev_a",
+      "deviceName": "Device A",
+      "sourceId": "src_display_1",
+      "sourceName": "主屏幕 1",
+      "label": "主屏幕 1",
+      "recordingStatus": "ended",
+      "archiveStatus": "missing_segments",
+      "errorCode": null,
+      "errorMessage": null,
+      "timing": {
+        "commandIssuedAtUtc": "2026-12-23T00:31:00.000Z",
+        "engineConfirmedAtUtc": "2026-12-23T00:31:00.110Z",
+        "firstFrameAtUtc": null,
+        "firstFrameKnown": false,
+        "stoppedAtUtc": "2026-12-23T01:01:00.200Z",
+        "monotonicDurationMs": 1800090
+      },
+      "expectedSegmentCount": 2,
+      "verifiedSegmentCount": 1,
+      "missingSegmentSequences": [2],
+      "segments": [
+        {
+          "segmentId": "seg_01",
+          "sequence": 1,
+          "relativePath": "track-01/001.mkv",
+          "sizeBytes": 1048576,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verified": true,
+          "verifiedAtUtc": "2026-12-23T01:01:10.000Z",
+          "startedAtUtc": "2026-12-23T00:31:00.110Z",
+          "endedAtUtc": "2026-12-23T00:46:00.000Z",
+          "durationMs": 899890,
+          "conflictError": null
+        }
+      ],
+      "anomalies": []
+    }
+  ],
+  "anomalies": []
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0",
+  "sessionId": "sess_20261223_001",
+  "sessionStartedAtUtc": "2026-12-23T00:31:00.000Z",
+  "markers": [
+    {
+      "markerId": "mrk_001",
+      "relativeMs": 45200,
+      "createdAtUtc": "2026-12-23T00:31:45.200Z",
+      "source": "manual",
+      "trackId": null,
+      "label": "重点演示",
+      "note": "切到终端执行命令",
+      "metadata": null
+    },
+    {
+      "markerId": "mrk_002",
+      "relativeMs": 120000,
+      "createdAtUtc": "2026-12-23T00:33:00.000Z",
+      "source": "external",
+      "trackId": "trk_01",
+      "label": "chapter-2",
+      "note": "外部脚本触发",
+      "metadata": {
+        "tool": "slide-runner",
+        "slide": 12
+      }
+    }
+  ]
+}

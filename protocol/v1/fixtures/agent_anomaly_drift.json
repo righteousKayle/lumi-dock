@@ -1,0 +1,21 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "agent.anomaly",
+  "messageId": "msg_anom_001",
+  "sentAtUtc": "2026-12-23T00:40:12.000Z",
+  "payload": {
+    "sessionId": "sess_20261223_001",
+    "trackId": "trk_01",
+    "sourceId": "src_obs_main",
+    "code": "source_drift",
+    "severity": "critical",
+    "message": "OBS 当前场景或源项已偏离授权快照，已阻断远程预览，本机录制继续保留",
+    "startedAtUtc": "2026-12-23T00:40:11.950Z",
+    "endedAtUtc": null,
+    "details": {
+      "expectedScene": "录制场景",
+      "actualScene": "桌面隐私场景"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "hub.clock_ping",
+  "messageId": "msg_clk_ping_001",
+  "sentAtUtc": "2026-12-23T00:31:00.000Z",
+  "payload": {
+    "pingId": "clk_001",
+    "sessionId": "sess_20261223_001",
+    "phase": "pre",
+    "hubSendUtc": "2026-12-23T00:31:00.000Z"
+  }
+}

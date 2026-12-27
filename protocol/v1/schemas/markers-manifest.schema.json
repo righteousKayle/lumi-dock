@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi-dock.local/protocol/v1/markers-manifest.schema.json",
+  "title": "LumiDock Markers Manifest (markers.json) v1",
+  "type": "object",
+  "required": ["schemaVersion", "sessionId", "markers"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0" },
+    "sessionId": { "type": "string" },
+    "sessionStartedAtUtc": { "type": ["string", "null"] },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["markerId", "relativeMs", "createdAtUtc", "source", "label"],
+        "properties": {
+          "markerId": { "type": "string" },
+          "relativeMs": { "type": "integer" },
+          "createdAtUtc": { "type": "string", "format": "date-time" },
+          "source": { "type": "string", "enum": ["manual", "external"] },
+          "trackId": { "type": ["string", "null"] },
+          "label": { "type": "string" },
+          "note": { "type": ["string", "null"] },
+          "metadata": { "type": ["object", "null"] }
+        }
+      }
+    }
+  }
+}

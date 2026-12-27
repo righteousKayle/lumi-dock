@@ -1,0 +1,23 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "hub.command",
+  "messageId": "msg_cmd_stop_001",
+  "sentAtUtc": "2026-12-23T01:01:00.000Z",
+  "payload": {
+    "commandId": "cmd_stop_001",
+    "sessionId": "sess_20261223_001",
+    "kind": "stop",
+    "issuedAtUtc": "2026-12-23T01:01:00.000Z",
+    "expiresAtUtc": "2026-12-23T01:06:00.000Z",
+    "targetId": "tgt_local_default",
+    "tracks": [
+      {
+        "trackId": "trk_01",
+        "sourceId": "src_display_1",
+        "label": "主屏幕 1"
+      }
+    ],
+    "reason": "user_requested"
+  }
+}

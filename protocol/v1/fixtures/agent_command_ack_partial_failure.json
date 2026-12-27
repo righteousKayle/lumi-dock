@@ -1,0 +1,40 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "agent.command_ack",
+  "messageId": "msg_cmd_ack_001",
+  "sentAtUtc": "2026-12-23T00:31:00.120Z",
+  "payload": {
+    "commandId": "cmd_start_001",
+    "sessionId": "sess_20261223_001",
+    "kind": "start",
+    "duplicate": false,
+    "expired": false,
+    "handledAtUtc": "2026-12-23T00:31:00.115Z",
+    "monotonicMs": 900120,
+    "trackResults": [
+      {
+        "trackId": "trk_01",
+        "sourceId": "src_display_1",
+        "status": "recording",
+        "errorCode": null,
+        "errorMessage": null,
+        "conflictGroup": null,
+        "engineConfirmedAtUtc": "2026-12-23T00:31:00.110Z",
+        "firstFrameAtUtc": null,
+        "firstFrameKnown": false
+      },
+      {
+        "trackId": "trk_02",
+        "sourceId": "src_window_closed",
+        "status": "failed",
+        "errorCode": "source_missing",
+        "errorMessage": "窗口已关闭",
+        "conflictGroup": null,
+        "engineConfirmedAtUtc": null,
+        "firstFrameAtUtc": null,
+        "firstFrameKnown": false
+      }
+    ]
+  }
+}

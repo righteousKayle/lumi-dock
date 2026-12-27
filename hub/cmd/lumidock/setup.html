@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumiDock · 本机设置</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;margin:0;background:#070e1b;color:#eff5ff;font:15px/1.6 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:36px 24px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:18px;border-bottom:1px solid #243245;margin-bottom:38px}header strong{font-size:20px;letter-spacing:-.6px}i{display:inline-grid;place-items:center;background:#35c6fa;color:#061327;width:30px;height:30px;border-radius:50%;margin-right:8px;font-style:normal}small,p{color:#a8b9d2}h1{font-size:30px;margin:0 0 4px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 12px}p{margin:0 0 20px}article{padding:20px;border:1px solid #243245;background:#101b2b;border-radius:15px;margin-top:14px}button,input,a{font:inherit;color:inherit;border:1px solid #304158;border-radius:10px;background:#0b1629;padding:10px 14px;max-width:100%;text-decoration:none}a,button{cursor:pointer;font-weight:600}input[type=checkbox]{accent-color:#30c0fc;width:17px;height:17px;vertical-align:middle}a,button.primary{background:#47cbff;color:#001827;border:0}button:hover,a:hover{border-color:#47cbff;filter:brightness(1.17)}button:disabled{opacity:.55;cursor:wait}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.modes button{text-align:left;padding:18px;background:#101e32}.modes span{display:block;color:#5bd9fa;font-size:24px;margin-bottom:16px}.modes small{display:block;font-weight:400;margin-top:8px}#err{color:#ff969d;white-space:pre-wrap;overflow-wrap:anywhere}#fp{display:block;color:#69e1ba;overflow-wrap:anywhere;margin:12px 0}#rec{background:#611729;border-color:#bb3654}#rec button{background:#e43755;border:0}.muted{color:#a4b4c9}#choices button{display:block;margin:7px 0}#sources>div{padding:13px 0;border-top:1px solid #243245}#sources strong{margin-right:auto}.bottom{margin-top:26px}[hidden]{display:none!important}@media(max-width:660px){.modes{grid-template-columns:1fr}.modes span{display:inline;margin-right:10px}header{margin-bottom:20px}main{padding:18px}}
+</style>
+<main>
+<header><strong><i>L</i>LumiDock</strong><small id="badge">本机设置</small></header>
+<div id="err" role="alert"></div>
+<section id="first" hidden>
+<h1>这台电脑用来做什么？</h1><p>一台电脑负责控制和收片。其他电脑加入后，各自在本地保存原片。</p>
+<label>设备名称　<input id="name" maxlength="50" placeholder="默认使用电脑名称"></label>
+<div class="modes">
+<button data-mode="hub"><span>01</span>创建控制中心<small>管理多台电脑，统一启停、收片和回放。手机可接入。</small></button>
+<button data-mode="join"><span>02</span>加入已有设备组<small>连接局域网内的控制中心，在本机选择允许录制的屏幕。</small></button>
+<button data-mode="local"><span>03</span>仅本机录制<small>独立录制并保存在这台电脑上，不开放局域网入口。</small></button>
+</div>
+<label><input id="auto" type="checkbox"> 登录系统时自动启动 LumiDock</label>
+</section>
+<section id="settings" hidden>
+<h1 id="headline"></h1><p id="desc"></p>
+<article id="rec" hidden><div class="row"><strong>● 本机正在录制</strong><button id="stop">立即停止本机录制</button></div></article>
+<article id="join" hidden>
+<div class="row"><h2>选择控制中心</h2><button id="scan">重新扫描</button></div>
+<div id="choices"></div>
+<p>从控制中心的「设备」页生成配对码。也可手动填写该页显示的局域网地址。</p>
+<div class="row"><input id="url" type="url" placeholder="https://192.168.1.10:8443" style="flex:1;min-width:205px"><input id="code" inputmode="numeric" maxlength="6" placeholder="六位配对码" style="width:135px"><button id="inspect">获取指纹</button></div>
+<code id="fp"></code><button class="primary" id="pair" hidden>指纹一致，确认配对</button>
+</article>
+<article><h2>允许使用的画面</h2><p>仅开启需要的权限。允许录制后，控制端可启动录制并自动收片。撤销录制权限将停止对应画面。</p>
+<div id="sources"></div>
+<p id="empty" hidden>没有找到可用的图形桌面。请在已登录的桌面会话中启动。</p>
+</article>
+<article><div class="row"><label><input id="autostart" type="checkbox"> 登录系统时自动启动</label><button id="reset">断开并重新配置</button><button id="quit">退出应用</button></div></article>
+<div class="row bottom"><small>关闭窗口后仍在托盘运行。可在托盘停止录制或退出。</small><a href="/" id="console">打开录制台 →</a></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id)
+let cfg={}, pin='',signature='',busy=false
+async function api(path,body){
+ const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok)throw Error((await r.text()).slice(0,360))
+ if(r.status!==204)return r.json()
+}
+function action(el,fn){
+ el.onclick=async()=>{el.disabled=true;$('err').textContent=''
+ try{await fn()}catch(e){$('err').textContent=e.message}finally{el.disabled=false}}
+}
+async function refresh(){
+ if(busy||!cfg.mode)return
+ const st=await api('/local/status')
+ $('headline').textContent=st.identity.displayName
+ $('desc').textContent=({hub:'控制中心',join:'录制端',local:'仅本机录制'})[cfg.mode]+'  ·  '+(st.identity.hubUrl||'等待配对')
+ $('badge').textContent=(st.hubConnected?'已连接':'未连接')+'  /  '+(st.engineConnected?'采集就绪':'采集不可用')
+ $('rec').hidden=!st.activeRecording?.tracks?.length
+ $('join').hidden=cfg.mode!=='join'||!!st.identity.hubUrl
+ $('empty').hidden=!!st.sources.length
+ if(signature===JSON.stringify(st.sources))return
+ signature=JSON.stringify(st.sources)
+ $('sources').replaceChildren()
+ for(const source of st.sources){
+  const row=document.createElement('div');row.className='row'
+  const title=document.createElement('strong');title.textContent=source.name;row.append(title)
+  for(const [prop,label] of [['allowPreview','预览'],['allowRecord','录制']]){
+   if(prop==='allowPreview'&&!source.capabilities.includes('preview'))continue
+   const l=document.createElement('label'),input=document.createElement('input')
+   input.type='checkbox';input.checked=source[prop];l.append(input,' '+label);row.append(l)
+   input.onchange=async()=>{
+    busy=true;row.querySelectorAll('input').forEach(i=>i.disabled=true)
+    try{await api('/local/sources/'+encodeURIComponent(source.sourceId)+'/permissions',{allowPreview:source.allowPreview,allowRecord:source.allowRecord,[prop]:input.checked,refreshSnapshot:true})}
+    catch(e){$('err').textContent=e.message}
+    finally{busy=false;signature='';await refresh()}
+   }
+  }
+  $('sources').append(row)
+ }
+}
+async function scan(){
+ $('choices').textContent='正在查找局域网内的控制中心…'
+ const hubs=await api('/local/discover')
+ $('choices').textContent=hubs.length?'':'没有自动发现设备，可手动输入地址。'
+ for(const h of hubs){
+  if(h.scheme!=='https')continue
+  const b=document.createElement('button');b.textContent=h.url
+  action(b,()=>{$('url').value=h.url;clearPin()});$('choices').append(b)
+ }
+}
+function clearPin(){pin='';$('pair').hidden=true;$('fp').textContent=''}
+$('url').oninput=clearPin
+action($('scan'),scan)
+action($('inspect'),async()=>{
+ clearPin()
+ const hubUrl=$('url').value.trim()
+ if(!hubUrl.startsWith('https://'))throw Error('请填写控制中心 HTTPS 地址')
+ const info=await api('/local/pair/preview',{hubUrl})
+ if($('url').value.trim()!==hubUrl)return
+ pin=info.hubFingerprint
+ $('fp').textContent='请和控制中心核对 TLS 指纹  '+pin
+ $('pair').hidden=!pin
+})
+action($('pair'),async()=>{
+ if(!/^\d{6}$/.test($('code').value)||!pin)throw Error('请输入六位配对码并核对指纹')
+ await api('/local/pair/confirm',{hubUrl:$('url').value.trim(),pairingCode:$('code').value,expectedFingerprint:pin,displayName:cfg.name})
+ $('code').value='';clearPin();await refresh()
+})
+action($('stop'),async()=>{await api('/local/stop',{});await refresh()})
+action($('quit'),async()=>{
+ if(confirm('退出 LumiDock 将停止本机录制并断开连接。确认退出？')){
+  await api('/desktop/quit',{});cfg={};$('settings').hidden=true;$('badge').textContent='已退出，可以关闭此窗口'
+ }
+})
+action($('reset'),async()=>{if(confirm('断开设备并重新选择角色？已归档的文件会保留。')){await api('/desktop/reset',{});location.href='/setup'}})
+$('autostart').onchange=async()=>{try{cfg=await api('/desktop/config',{...cfg,auto:$('autostart').checked})}catch(e){$('autostart').checked=cfg.auto;$('err').textContent=e.message}}
+async function show(c){
+ cfg=c;$('first').hidden=!!c.mode;$('settings').hidden=!c.mode;$('console').hidden=c.mode==='join';$('autostart').checked=c.auto
+ await refresh()
+ if(!$('join').hidden)await scan()
+}
+for(const el of document.querySelectorAll('[data-mode]'))action(el,async()=>show(await api('/desktop/config',{mode:el.dataset.mode,name:$('name').value.trim(),auto:$('auto').checked})))
+api('/desktop/config').then(show).catch(e=>$('err').textContent=e.message)
+setInterval(()=>refresh().catch(e=>$('err').textContent=e.message),1500)
+</script>
+</html>

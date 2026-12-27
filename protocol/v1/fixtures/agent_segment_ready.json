@@ -1,0 +1,22 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "agent.segment_ready",
+  "messageId": "msg_seg_ready_001",
+  "sentAtUtc": "2026-12-23T01:01:01.000Z",
+  "payload": {
+    "sessionId": "sess_20261223_001",
+    "trackId": "trk_01",
+    "segmentId": "seg_01",
+    "sequence": 1,
+    "filename": "001.mkv",
+    "ext": "mkv",
+    "sizeBytes": 1048576,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "startedAtUtc": "2026-12-23T00:31:00.110Z",
+    "endedAtUtc": "2026-12-23T01:01:00.200Z",
+    "monotonicStartMs": 900110,
+    "monotonicEndMs": 2700200,
+    "durationMs": 1800090
+  }
+}

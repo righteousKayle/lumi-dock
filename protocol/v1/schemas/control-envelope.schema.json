@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi-dock.local/protocol/v1/control-envelope.schema.json",
+  "title": "LumiDock Control Envelope v1",
+  "type": "object",
+  "required": ["protocolMajor", "protocolMinor", "type", "messageId", "sentAtUtc", "payload"],
+  "properties": {
+    "protocolMajor": { "type": "integer", "minimum": 1 },
+    "protocolMinor": { "type": "integer", "minimum": 0 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "agent.hello",
+        "hub.hello_ack",
+        "agent.state_report",
+        "hub.command",
+        "agent.command_ack",
+        "agent.track_event",
+        "agent.segment_ready",
+        "agent.segment_final_list",
+        "agent.anomaly",
+        "hub.preview_control",
+        "hub.clock_ping",
+        "agent.clock_pong",
+        "hub.targets_sync",
+        "hub.error"
+      ]
+    },
+    "messageId": { "type": "string", "minLength": 1 },
+    "sentAtUtc": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" }
+  },
+  "$defs": {
+    "SourceInfo": {
+      "type": "object",
+      "required": ["sourceId", "name", "kind", "allowPreview", "allowRecord", "independentStop", "capabilities"],
+      "properties": {
+        "sourceId": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["display", "window", "scene", "composite", "mock"] },
+        "allowPreview": { "type": "boolean" },
+        "allowRecord": { "type": "boolean" },
+        "independentStop": { "type": "boolean" },
+        "conflictGroup": { "type": ["string", "null"] },
+        "capabilities": { "type": "array", "items": { "type": "string" } },
+        "snapshotHash": { "type": ["string", "null"] }
+      }
+    },
+    "ActiveTrackSnapshot": {
+      "type": "object",
+      "required": ["trackId", "sourceId", "status", "monotonicElapsedMs"],
+      "properties": {
+        "trackId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["preparing", "recording", "stopping", "stopped", "failed", "unknown"] },
+        "startedAtUtc": { "type": ["string", "null"] },
+        "monotonicElapsedMs": { "type": "integer", "minimum": 0 },
+        "bytesWritten": { "type": "integer", "minimum": 0 },
+        "currentSegmentSeq": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "ActiveRecordingSnapshot": {
+      "type": "object",
+      "required": ["ownership", "tracks"],
+      "properties": {
+        "ownership": { "type": "string", "enum": ["none", "lumi_dock", "external_unknown"] },
+        "sessionId": { "type": ["string", "null"] },
+        "targetId": { "type": ["string", "null"] },
+        "tracks": { "type": "array", "items": { "$ref": "#/$defs/ActiveTrackSnapshot" } }
+      }
+    },
+    "TargetSummary": {
+      "type": "object",
+      "required": ["targetId", "name", "kind", "available"],
+      "properties": {
+        "targetId": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "type": "string", "enum": ["local", "nas"] },
+        "available": { "type": "boolean" },
+        "unavailableReason": { "type": ["string", "null"] }
+      }
+    },
+    "SegmentDescriptor": {
+      "type": "object",
+      "required": ["segmentId", "sequence", "ext", "sizeBytes", "sha256"],
+      "properties": {
+        "segmentId": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "filename": { "type": "string" },
+        "ext": { "type": "string" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "startedAtUtc": { "type": ["string", "null"] },
+        "endedAtUtc": { "type": ["string", "null"] },
+        "monotonicStartMs": { "type": "integer" },
+        "monotonicEndMs": { "type": "integer" },
+        "durationMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "CommandTrackSpec": {
+      "type": "object",
+      "required": ["trackId", "sourceId"],
+      "properties": {
+        "trackId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "CommandTrackResult": {
+      "type": "object",
+      "required": ["trackId", "sourceId", "status", "firstFrameKnown"],
+      "properties": {
+        "trackId": { "type": "string" },
+        "sourceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["ready", "recording", "stopped", "failed", "rejected"] },
+        "errorCode": { "type": ["string", "null"] },
+        "errorMessage": { "type": ["string", "null"] },
+        "conflictGroup": { "type": ["string", "null"] },
+        "engineConfirmedAtUtc": { "type": ["string", "null"] },
+        "firstFrameAtUtc": { "type": ["string", "null"] },
+        "firstFrameKnown": { "type": "boolean" }
+      }
+    }
+  }
+}

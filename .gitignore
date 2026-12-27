@@ -20,3 +20,16 @@
 # Desktop metadata
 .DS_Store
 Thumbs.db
+
+# Build artifacts & dependencies
+/bin/
+/dist/
+/data/
+*.db
+*.db-shm
+*.db-wal
+agent/target/
+web/node_modules/
+web/dist/
+hub/internal/webui/dist/*
+!hub/internal/webui/dist/.gitkeep

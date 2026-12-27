@@ -1,0 +1,17 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "hub.hello_ack",
+  "messageId": "msg_ack_incompat_001",
+  "sentAtUtc": "2026-12-23T00:30:00.050Z",
+  "payload": {
+    "accepted": false,
+    "negotiatedMajor": 0,
+    "negotiatedCapabilities": [],
+    "hubVersion": "2.0.0",
+    "hubId": "hub_main_01",
+    "upgradeHint": "Hub requires protocol major version 2; please upgrade lumi-agent while local recording/stop remain active.",
+    "targets": [],
+    "reconcileActions": []
+  }
+}

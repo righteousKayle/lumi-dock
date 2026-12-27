@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi-dock.local/protocol/v1/upload-api.schema.json",
+  "title": "LumiDock Chunked Archive Upload API v1",
+  "$defs": {
+    "UploadInitRequest": {
+      "type": "object",
+      "required": ["sessionId", "trackId", "segmentId", "sequence", "ext", "sizeBytes", "sha256"],
+      "properties": {
+        "sessionId": { "type": "string" },
+        "trackId": { "type": "string" },
+        "segmentId": { "type": "string" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "ext": { "type": "string" },
+        "sizeBytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "startedAtUtc": { "type": ["string", "null"] },
+        "endedAtUtc": { "type": ["string", "null"] },
+        "durationMs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "UploadInitResponse": {
+      "type": "object",
+      "required": ["uploadId", "status", "persistedOffset", "chunkSizeBytes"],
+      "properties": {
+        "uploadId": { "type": "string" },
+        "status": { "type": "string", "enum": ["in_progress", "already_verified", "conflict", "target_unavailable"] },
+        "persistedOffset": { "type": "integer", "minimum": 0 },
+        "chunkSizeBytes": { "type": "integer", "minimum": 1024 },
+        "relativePath": { "type": ["string", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    },
+    "UploadChunkResponse": {
+      "type": "object",
+      "required": ["uploadId", "persistedOffset"],
+      "properties": {
+        "uploadId": { "type": "string" },
+        "persistedOffset": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "UploadCompleteResponse": {
+      "type": "object",
+      "required": ["uploadId", "status", "verified"],
+      "properties": {
+        "uploadId": { "type": "string" },
+        "status": { "type": "string", "enum": ["verified", "already_verified", "checksum_mismatch", "conflict", "target_unavailable"] },
+        "verified": { "type": "boolean" },
+        "relativePath": { "type": ["string", "null"] },
+        "sha256": { "type": ["string", "null"] },
+        "error": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "protocolMajor": 1,
+  "protocolMinor": 0,
+  "type": "agent.clock_pong",
+  "messageId": "msg_clk_pong_001",
+  "sentAtUtc": "2026-12-23T00:31:00.008Z",
+  "payload": {
+    "pingId": "clk_001",
+    "sessionId": "sess_20261223_001",
+    "phase": "pre",
+    "hubSendUtc": "2026-12-23T00:31:00.000Z",
+    "agentRecvUtc": "2026-12-23T00:31:00.007Z",
+    "agentRecvMonoMs": 900007,
+    "agentSendUtc": "2026-12-23T00:31:00.008Z",
+    "agentSendMonoMs": 900008
+  }
+}
